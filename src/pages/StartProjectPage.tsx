@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Check, Mail, MessageCircle } from "lucide-react";
@@ -15,7 +15,7 @@ import { mailLink, whatsappLink } from "../data/site";
 
 type TypeChoice = ProjectType | "custom";
 
-const timelines = ["As soon as possible", "Within 1–2 months", "Flexible, just exploring"];
+const timelines = ["As soon as possible", "Within 1 to 2 months", "Flexible, just exploring"];
 const startingPoints = ["Starting from scratch", "Redesigning an existing site"];
 const steps = ["Type", "Features", "Timing", "About you"];
 
@@ -27,9 +27,17 @@ function initialState(params: URLSearchParams) {
   return { type: type as TypeChoice | null, picked: [] as FeatureId[], liked: null as string | null };
 }
 
+const subscribe = () => () => {};
+
 export default function StartProjectPage() {
   const [params] = useSearchParams();
-  const init = useMemo(() => initialState(params), [params]);
+  const hydrated = useSyncExternalStore(subscribe, () => true, () => false);
+  const query = hydrated ? params.toString() : "";
+  return <Planner key={query} query={query} />;
+}
+
+function Planner({ query }: { query: string }) {
+  const init = useMemo(() => initialState(new URLSearchParams(query)), [query]);
 
   const [step, setStep] = useState(init.type ? 1 : 0);
   const [type, setType] = useState<TypeChoice | null>(init.type);
@@ -64,27 +72,22 @@ export default function StartProjectPage() {
 
   return (
     <>
-      <SEO
-        title="Plan your project — Bludora"
-        description="Tell us what you want to build in four quick steps. We'll match it to our closest past project and reply with a plan."
-        url="https://bludora.vercel.app/start"
-      />
+      <SEO page="start" />
 
-      <section className="wrap pb-24 pt-32 sm:pt-44">
-        <p className="eyebrow mb-6">Project planner · takes about a minute</p>
-        <h1 className="max-w-4xl font-display text-huge">
-          Let's shape your project<span className="italic text-accent">.</span>
-        </h1>
+      <section className="wrap page-top pb-16 sm:pb-20">
+        <p className="section-kicker">Project planner</p>
+        <h1 className="page-title">Plan your project</h1>
+        <p className="page-intro mt-4">Build a brief in four steps, then send it to the studio by WhatsApp or email.</p>
         {init.liked && (
-          <p className="mt-6 text-paper/70">
-            Starting from <span className="text-paper">{init.liked}</span>. Change anything you like.
+          <p className="mt-4 text-muted">
+            Starting from <span className="font-medium text-ink">{init.liked}</span>. Change anything you like.
           </p>
         )}
 
-        <div className="mt-14 grid gap-10 lg:grid-cols-12">
+        <div className="mt-8 grid items-start gap-5 sm:mt-10 lg:grid-cols-12 xl:gap-8">
           {/* Steps */}
-          <div className="lg:col-span-7">
-            <ol className="mb-10 flex gap-2" aria-label="Progress">
+          <div className="min-w-0 rounded-2xl border border-line bg-panel p-5 sm:p-8 lg:col-span-7">
+            <ol className="mb-6 flex gap-2 border-b border-line pb-4" aria-label="Progress">
               {steps.map((s, i) => (
                 <li key={s} className="flex-1">
                   <button
@@ -92,30 +95,30 @@ export default function StartProjectPage() {
                     onClick={() => i < step && setStep(i)}
                     disabled={i > step}
                     aria-current={i === step ? "step" : undefined}
-                    className="w-full text-left disabled:cursor-default"
+                    className="min-h-[44px] w-full text-left disabled:cursor-default"
                   >
-                    <span className={`block h-0.5 rounded-full transition-colors duration-500 ${i <= step ? "bg-accent" : "bg-line"}`} />
-                    <span className={`mt-3 block font-mono text-[11px] uppercase tracking-[0.14em] ${i === step ? "text-paper" : "text-muted"}`}>
-                      {i + 1}. {s}
+                    <span className={`block h-1 rounded-full ${i <= step ? "bg-accent" : "bg-raised"}`} />
+                    <span className={`mt-2 block text-sm font-medium ${i === step ? "text-accent-strong" : "text-muted"}`}>
+                      {s}
                     </span>
                   </button>
                 </li>
               ))}
             </ol>
 
-            <AnimatePresence mode="wait">
+            <AnimatePresence initial={false} mode="wait">
               <motion.div
                 key={step}
-                initial={{ opacity: 0, x: 24 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -24 }}
-                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.12 }}
               >
                 {step === 0 && (
                   <fieldset>
-                    <legend className="mb-6 font-display text-4xl">What are you building?</legend>
+                    <legend className="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">Project type</legend>
                     <div className="grid gap-3 sm:grid-cols-2">
-                      {[...projectTypes, { id: "custom" as const, label: "Something custom", blurb: "An app, a tool, or an idea that doesn't fit a box." }].map((t) => (
+                      {[...projectTypes, { id: "custom" as const, label: "Something custom", blurb: "An app, an internal tool or another idea." }].map((t) => (
                         <Option key={t.id} selected={type === t.id} onClick={() => setType(t.id)} title={t.label} body={t.blurb} />
                       ))}
                     </div>
@@ -124,8 +127,8 @@ export default function StartProjectPage() {
 
                 {step === 1 && (
                   <fieldset>
-                    <legend className="mb-2 font-display text-4xl">What should it do?</legend>
-                    <p className="mb-6 text-paper/60">Pick any that apply. Not sure? Skip it and we'll advise.</p>
+                    <legend className="mb-2 text-2xl font-semibold tracking-tight sm:text-3xl">Project features</legend>
+                    <p className="mb-5 text-muted">Choose the features you need, or skip this step.</p>
                     <div className="flex flex-wrap gap-2.5">
                       {features.map((f) => {
                         const on = picked.includes(f.id);
@@ -135,11 +138,11 @@ export default function StartProjectPage() {
                             type="button"
                             aria-pressed={on}
                             onClick={() => toggle(f.id)}
-                            className={`flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm transition-all duration-300 ${
-                              on ? "border-accent bg-accent/15 text-paper" : "border-line text-paper/75 hover:border-paper/40"
+                            className={`flex min-h-[44px] items-center gap-2 rounded-lg border px-3.5 py-2.5 text-left text-sm font-medium transition-colors ${
+                              on ? "border-accent bg-accent/5 text-accent-strong" : "border-line hover:border-ink/40"
                             }`}
                           >
-                            <span className={`flex h-4 w-4 items-center justify-center rounded-full border transition-colors ${on ? "border-accent bg-accent" : "border-paper/30"}`}>
+                            <span className={`flex h-4 w-4 items-center justify-center rounded-full border transition-colors ${on ? "border-accent-strong bg-accent-strong text-white" : "border-ink/30"}`}>
                               {on && <Check size={10} strokeWidth={3} />}
                             </span>
                             {f.label}
@@ -153,7 +156,7 @@ export default function StartProjectPage() {
                 {step === 2 && (
                   <div className="space-y-10">
                     <fieldset>
-                      <legend className="mb-6 font-display text-4xl">When do you need it?</legend>
+                      <legend className="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">Project timeline</legend>
                       <div className="grid gap-3 sm:grid-cols-3">
                         {timelines.map((t) => (
                           <Option key={t} selected={timeline === t} onClick={() => setTimeline(t)} title={t} />
@@ -173,12 +176,12 @@ export default function StartProjectPage() {
 
                 {step === 3 && (
                   <div>
-                    <h2 className="mb-6 font-display text-4xl">Who are we talking to?</h2>
+                    <h2 className="mb-5 text-2xl tracking-tight sm:text-3xl">Your details</h2>
                     <div className="grid gap-4 sm:grid-cols-2">
                       <Field label="Your name" value={name} onChange={setName} autoComplete="name" required />
                       <Field label="Business name (optional)" value={business} onChange={setBusiness} autoComplete="organization" />
                       <div className="sm:col-span-2">
-                        <Field label="Anything else? (optional)" value={notes} onChange={setNotes} multiline />
+                        <Field label="Project notes (optional)" value={notes} onChange={setNotes} multiline />
                       </div>
                     </div>
                   </div>
@@ -186,7 +189,7 @@ export default function StartProjectPage() {
               </motion.div>
             </AnimatePresence>
 
-            <div className="mt-10 flex items-center justify-between gap-4">
+            <div className="mt-7 flex items-center justify-between gap-4 border-t border-line pt-5">
               <button
                 type="button"
                 onClick={() => setStep((s) => s - 1)}
@@ -195,7 +198,7 @@ export default function StartProjectPage() {
                 <ArrowLeft size={16} /> Back
               </button>
               {step < steps.length - 1 && (
-                <button type="button" disabled={!canNext} onClick={() => setStep((s) => s + 1)} className="btn-primary disabled:opacity-40">
+                <button type="button" disabled={!canNext} onClick={() => setStep((s) => s + 1)} className="btn-accent disabled:cursor-not-allowed disabled:bg-raised disabled:text-muted">
                   {step === 1 && picked.length === 0 ? "Skip" : "Continue"} <ArrowRight size={16} />
                 </button>
               )}
@@ -203,10 +206,10 @@ export default function StartProjectPage() {
           </div>
 
           {/* Live brief */}
-          <aside className="lg:col-span-5">
-            <div className="rounded-2xl border border-line bg-panel p-6 sm:p-8 lg:sticky lg:top-28">
-              <p className="eyebrow mb-6">Your brief</p>
-              <dl className="space-y-4 text-sm">
+          <aside className="min-w-0 lg:sticky lg:top-24 lg:col-span-5">
+            <div className="rounded-2xl border border-line bg-[#eaf1ff] p-5 sm:p-8">
+              <h2 className="mb-5 text-2xl tracking-tight">Your brief</h2>
+              <dl className="space-y-3 text-sm">
                 <BriefRow label="Project" value={typeLabel} />
                 <BriefRow
                   label="Needs"
@@ -218,14 +221,14 @@ export default function StartProjectPage() {
 
               {matches.length > 0 && (
                 <div className="mt-8 border-t border-line pt-6">
-                  <p className="eyebrow mb-4">Closest work we've shipped</p>
+                  <h3 className="eyebrow mb-3">Related projects</h3>
                   <ul className="space-y-3">
                     {matches.map(({ project: p }) => (
                       <li key={p.slug}>
-                        <Link to={`/work/${p.slug}`} className="group flex items-center gap-4 rounded-lg p-1.5 transition-colors hover:bg-raised">
+                        <Link to={`/work/${p.slug}`} className="group flex items-center gap-4 rounded-lg border border-line bg-panel p-2 transition-colors hover:border-accent">
                           <img src={p.thumb} alt="" className="h-12 w-20 shrink-0 rounded-md object-cover object-top" />
                           <div className="min-w-0">
-                            <p className="font-display text-xl leading-tight">{p.name}</p>
+                            <p className="font-medium leading-tight tracking-tight">{p.name}</p>
                             <p className="truncate text-xs text-muted">{p.sector}</p>
                           </div>
                         </Link>
@@ -270,15 +273,15 @@ function Option({ selected, onClick, title, body }: { selected: boolean; onClick
       type="button"
       aria-pressed={selected}
       onClick={onClick}
-      className={`relative rounded-xl border p-5 text-left transition-all duration-300 ${
-        selected ? "border-accent bg-accent/10" : "border-line hover:border-paper/30 hover:bg-raised/50"
+      className={`relative min-h-[44px] rounded-xl border p-4 text-left transition-colors ${
+        selected ? "border-accent bg-accent/5" : "border-line bg-paper hover:border-ink/30 hover:bg-raised/50"
       }`}
     >
-      <span className={`absolute right-4 top-4 flex h-5 w-5 items-center justify-center rounded-full border transition-colors ${selected ? "border-accent bg-accent" : "border-paper/25"}`}>
+      <span className={`absolute right-4 top-4 flex h-5 w-5 items-center justify-center rounded-full border transition-colors ${selected ? "border-accent-strong bg-accent-strong text-white" : "border-ink/25"}`}>
         {selected && <Check size={12} strokeWidth={3} />}
       </span>
       <span className="block pr-8 font-medium">{title}</span>
-      {body && <span className="mt-1.5 block text-sm text-paper/60">{body}</span>}
+      {body && <span className="mt-1.5 block text-sm text-muted">{body}</span>}
     </button>
   );
 }
@@ -297,15 +300,13 @@ function Field({
   autoComplete?: string;
   required?: boolean;
 }) {
-  const cls =
-    "mt-2 w-full rounded-lg border border-line bg-ink px-4 py-3 text-paper placeholder:text-muted transition-colors focus:border-accent focus:outline-none";
   return (
-    <label className="block text-sm text-paper/80">
+    <label className="block text-sm font-medium">
       {label}
       {multiline ? (
-        <textarea rows={4} value={value} onChange={(e) => onChange(e.target.value)} className={cls} {...rest} />
+        <textarea rows={4} value={value} onChange={(e) => onChange(e.target.value)} className="form-control" {...rest} />
       ) : (
-        <input value={value} onChange={(e) => onChange(e.target.value)} className={cls} {...rest} />
+        <input value={value} onChange={(e) => onChange(e.target.value)} className="form-control" {...rest} />
       )}
     </label>
   );
@@ -313,9 +314,9 @@ function Field({
 
 function BriefRow({ label, value }: { label: string; value?: string }) {
   return (
-    <div className="grid grid-cols-[88px_1fr] gap-3">
+    <div className="grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3">
       <dt className="text-muted">{label}</dt>
-      <dd className={value ? "text-paper" : "text-paper/25"}>{value ?? "—"}</dd>
+      <dd className={value ? "break-words font-medium text-ink" : "text-muted"}>{value ?? "Pending"}</dd>
     </div>
   );
 }

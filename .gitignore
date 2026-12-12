@@ -101,3 +101,8 @@ pids
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+# Cloudflare
+.wrangler/
+
+# Internal briefs
+CODEX_*.md

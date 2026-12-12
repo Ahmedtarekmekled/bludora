@@ -1,82 +1,38 @@
-import { ArrowRight, Shirt } from "lucide-react";
+import { ArrowRight, MessageCircle } from "lucide-react";
 
-// Illustrative sample post; mirrors the caption format the Mühteşem worker produces.
-const incoming = `YENİ GELDİ 🔥
-Kod: 4521
-36-38-40-42
-Seri: 4'lü
-Fiyat: 29$
-Sipariş için 👇
-+90 5xx xxx xx xx
-t.me/supplier_channel`;
-
-const outgoing = `✨ YENİ SEZON – RPT ✨
-
-🏷️ Kod: 4521
-
-📦 Seri: 4'lü
-
-📏 Beden: 36-38-40-42
-
-💵 Fiyat: 32$
-🛍️ Sipariş vermek için aşağıdaki WhatsApp bağlantısına tıklayın:
-wa.me/…`;
-
-interface BubbleProps {
-  who: string;
-  text: string;
-  avatar?: string;
-  tone: "in" | "out";
-  compact?: boolean;
-  className?: string;
-}
-
-function Bubble({ who, text, avatar, tone, compact, className = "" }: BubbleProps) {
-  return (
-    <div className={`flex-1 overflow-hidden rounded-2xl border border-white/10 bg-[#17212b] shadow-2xl ${className}`}>
-      <div className="flex items-center gap-3 border-b border-white/10 bg-[#232e3c] px-4 py-3">
-        {avatar ? (
-          <img src={avatar} alt="" className="h-8 w-8 rounded-full bg-white object-cover" />
-        ) : (
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-xs">S</span>
-        )}
-        <div className="min-w-0">
-          <p className="truncate text-sm font-medium text-white">{who}</p>
-          <p className="text-[11px] text-white/50">Telegram channel</p>
+export default function ChatMockup({ avatar, compact }: { avatar: string; compact?: boolean }) {
+  const post = (
+    <div className="min-w-0 rounded-xl border border-line bg-panel p-4 shadow-sm sm:p-5">
+      <div className="flex items-center gap-3 border-b border-line pb-3">
+        <img src={avatar} alt="" width={40} height={40} className="h-10 w-10 rounded-lg border border-line" />
+        <div>
+          <p className="font-semibold tracking-tight">Mühteşem</p>
+          <p className="text-sm text-muted">Example product post</p>
         </div>
       </div>
-      <div className={compact ? "p-2.5" : "p-4"}>
-        <div
-          className={`whitespace-pre-line rounded-xl rounded-tl-sm leading-relaxed text-white/90 ${
-            compact ? "p-2.5 text-[10px] sm:text-[11px]" : "p-3.5 text-[13px]"
-          } ${tone === "in" ? "bg-[#182533]" : "bg-[#2b5278]"}`}
-        >
-          {!compact && (
-          <div
-            aria-hidden="true"
-            className={`mb-3 flex aspect-[16/9] items-center justify-center rounded-lg ${tone === "in" ? "bg-white/5" : "bg-white/10"}`}
-          >
-            <Shirt className="text-white/30" size={36} strokeWidth={1.25} />
-          </div>
-          )}
-          {text}
-        </div>
-      </div>
+      <p className="mt-4 text-sm font-semibold">New season · Style 4521</p>
+      <p className="mt-1 text-sm text-muted">Sizes 36, 38, 40, 42 · Set of 4</p>
+      <p className="mt-2 text-lg font-semibold">$32</p>
+      <p className="mt-3 flex items-center gap-2 text-sm text-accent-strong"><MessageCircle size={15} /> Order on WhatsApp</p>
     </div>
   );
-}
 
-/** Before/after view of a supplier post being cleaned and rebranded by the bot. */
-export default function ChatMockup({ avatar, compact }: { avatar: string; compact?: boolean }) {
+  if (compact) return <div className="mx-auto w-full max-w-xs">{post}</div>;
+
   return (
-    <div className={`flex items-stretch gap-4 sm:items-center ${compact ? "flex-row items-start" : "flex-col sm:flex-row"}`}>
-      {/* On narrow compact cards only the finished post fits legibly */}
-      <Bubble who="Supplier channel" text={incoming} tone="in" compact={compact} className={compact ? "hidden sm:block" : ""} />
-      <div className={`shrink-0 items-center justify-center gap-2 text-white/70 ${compact ? "hidden flex-col self-center sm:flex" : "flex flex-row sm:flex-col"}`}>
-        {!compact && <span className="font-mono text-[10px] uppercase tracking-widest">clean · price · brand</span>}
-        <ArrowRight className={compact ? "" : "rotate-90 sm:rotate-0"} size={20} />
+    <div className="mx-auto grid max-w-3xl items-center gap-4 sm:grid-cols-[1fr_auto_1fr]">
+      <div className="rounded-xl border border-line bg-panel p-4 shadow-sm sm:p-5">
+        <div className="flex items-center gap-3 border-b border-line pb-3">
+          <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-lg bg-raised text-muted"><MessageCircle size={19} /></span>
+          <div><p className="font-semibold tracking-tight">Supplier channel</p><p className="text-sm text-muted">Example incoming post</p></div>
+        </div>
+        <p className="mt-4 text-sm font-semibold">New stock · Code 4521</p>
+        <p className="mt-1 text-sm text-muted">36 / 38 / 40 / 42 · Set of 4</p>
+        <p className="mt-2 text-lg font-semibold">$29</p>
+        <p className="mt-3 text-sm text-muted">Supplier phone and channel link</p>
       </div>
-      <Bubble who="Mühteşem" text={outgoing} avatar={avatar} tone="out" compact={compact} />
+      <ArrowRight aria-hidden="true" size={20} className="mx-auto rotate-90 text-accent-strong sm:rotate-0" />
+      {post}
     </div>
   );
 }
