@@ -1,84 +1,50 @@
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import SEO from "../components/SEO";
-import Reveal from "../components/Reveal";
+import ProcessSteps from "../components/ProcessSteps";
 import { projects } from "../data/projects";
 
-const principles = [
-  ["Real over impressive", "We'd rather show you real work than a concept. Everything in our portfolio is in use today."],
-  ["Design that sells", "Beautiful matters, but the job is enquiries, bookings and orders. Every layout decision serves that."],
-  ["Built for your market", "Arabic, English, Turkish and more, right-to-left and left-to-right, WhatsApp-first when your customers are."],
-  ["You own it", "Your code, your domain, your hosting. No lock-in, and you can manage your content yourself."],
+const handover = [
+  ["Your own dashboard", "Change a price, update content or check an order from your phone."],
+  ["A mobile-first site", "Your customers can browse a catalogue, fill in a form or contact you on their phone."],
+  ["Pages ready for search", "We organise your content so search engines can find your products and services."],
+  ["Support after launch", "You own the code, domain and hosting. You can come back to the studio for help with your site."],
 ];
 
 export default function AboutPage() {
-  const languages = [...new Set(projects.flatMap((p) => p.languages))];
-
+  const stores = projects.filter(p => p.visual === "site");
   return (
     <>
-      <SEO
-        title="Studio — Bludora"
-        description="Bludora is a small design and development studio building websites, stores and platforms for businesses across the Middle East, Türkiye and beyond."
-        url="https://bludora.vercel.app/about"
-      />
-
-      <section className="wrap pb-20 pt-32 sm:pt-44">
-        <Reveal>
-          <p className="eyebrow mb-6">The studio</p>
-          <h1 className="max-w-5xl font-display text-mega">
-            Small team. <span className="italic text-paper/60">Senior craft.</span>
-          </h1>
-        </Reveal>
-        <div className="mt-16 grid gap-10 lg:grid-cols-12">
-          <Reveal className="lg:col-span-6 lg:col-start-7">
-            <p className="font-display text-3xl leading-snug">
-              Bludora is a design and development studio. We work directly with founders and business owners, with no
-              account managers and no hand-offs, so the people you talk to are the people building your site.
-            </p>
-            <p className="mt-6 text-lg text-paper/70">
-              We've built online stores for fragrance brands and a rug house, a Telegram automation for a clothing brand, and
-              sites for marketplaces, clinics and travel agencies. Different industries, same goal: bring in business.
-            </p>
-          </Reveal>
+      <SEO page="about" />
+      <section className="wrap page-top pb-8 sm:pb-12">
+        <p className="section-kicker">About the studio</p>
+        <div className="grid items-end gap-5 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+          <h1 className="page-title">Bludora Software</h1>
+          <div className="space-y-3 text-base leading-relaxed text-muted sm:text-lg">
+            <p>We’re a small studio building websites, online stores, booking systems and admin dashboards for businesses. We also automate WhatsApp orders and Telegram posts.</p>
+            <p>We work directly with business owners in Arabic, English and Turkish.</p>
+          </div>
         </div>
       </section>
-
-      <section className="border-y border-line">
-        <div className="wrap grid grid-cols-2 divide-x divide-line lg:grid-cols-4">
-          {[
-            ["Admin", "Dashboard with every system"],
-            [String(languages.length), "Languages we build in"],
-            ["Mobile", "First, on every page"],
-            ["1", "Point of contact"],
-          ].map(([n, l]) => (
-            <div key={l} className="px-4 py-10 first:pl-0 sm:px-8">
-              <p className="font-display text-6xl">{n}</p>
-              <p className="eyebrow mt-3">{l}</p>
+      <section aria-label="Storefronts by Bludora" className="wrap pb-12 sm:pb-16">
+        <div className="studio-strip">
+          {stores.map((p, i) => <Link key={p.slug} to={`/work/${p.slug}`} data-enter data-delay={i * 55}
+            className="studio-study group" style={{ backgroundColor: p.tint }}>
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-semibold tracking-tight">{p.name}</span><ArrowUpRight size={16} />
             </div>
-          ))}
+            <img src={p.thumb} width={720} height={450} loading={i === 0 ? "eager" : "lazy"}
+              alt={`${p.name} storefront`} className="w-full rounded-t-md object-contain object-top shadow-lg" />
+          </Link>)}
         </div>
       </section>
-
-      <section className="wrap py-24 sm:py-32">
-        <Reveal>
-          <p className="eyebrow mb-5">How we work</p>
-        </Reveal>
-        <ul className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
-          {principles.map(([t, b], i) => (
-            <Reveal as="li" key={t} delay={i * 0.06} className="bg-ink p-8 sm:p-10">
-              <h2 className="font-display text-3xl">{t}</h2>
-              <p className="mt-3 text-paper/70">{b}</p>
-            </Reveal>
-          ))}
-        </ul>
-        <div className="mt-14 flex flex-wrap gap-3">
-          <Link to="/work" className="btn-ghost">
-            See the work
-          </Link>
-          <Link to="/start" className="btn-accent">
-            Plan your project <ArrowRight size={16} />
-          </Link>
-        </div>
+      <div className="border-y border-line bg-panel"><ProcessSteps title="How we work" /></div>
+      <section className="wrap grid items-start gap-7 py-14 sm:py-20 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div><h2 className="section-title">What you take away</h2>
+          <p className="mt-4 max-w-sm leading-relaxed text-muted">At handover, we connect your domain and give you access to the tools that run your site.</p></div>
+        <dl className="divide-y divide-line border-y border-line">{handover.map(([title, body]) =>
+          <div data-enter key={title} className="py-5"><dt className="text-xl font-semibold tracking-tight">{title}</dt>
+            <dd className="mt-2 max-w-xl leading-relaxed text-muted">{body}</dd></div>)}</dl>
       </section>
     </>
   );

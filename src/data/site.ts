@@ -1,7 +1,9 @@
 export const site = {
   name: "Bludora",
-  url: "https://bludora.vercel.app",
-  email: "bludorasoftware@outlook.com",
+  url: "https://bludora.com",
+  email: "hello@bludora.com",
+  calLink: "",
+  brandAlternates: ["Bludora Software", "Bludora Soft"],
   phone: "+90 554 186 99 05",
   whatsapp: "905541869905",
   instagram: "https://www.instagram.com/bludorasoftware/",

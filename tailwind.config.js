@@ -5,29 +5,29 @@ export default {
     extend: {
       colors: {
         ink: "rgb(var(--ink) / <alpha-value>)",
+        paper: "rgb(var(--paper) / <alpha-value>)",
         panel: "rgb(var(--panel) / <alpha-value>)",
         raised: "rgb(var(--raised) / <alpha-value>)",
-        paper: "rgb(var(--paper) / <alpha-value>)",
         muted: "rgb(var(--muted) / <alpha-value>)",
-        line: "rgb(var(--paper) / 0.1)",
-        accent: "rgb(var(--accent) / <alpha-value>)",
+        line: "rgb(var(--line) / <alpha-value>)",
+        accent: {
+          DEFAULT: "rgb(var(--accent) / <alpha-value>)",
+          strong: "rgb(var(--accent-strong) / <alpha-value>)",
+        },
+        cyan: "rgb(var(--cyan) / <alpha-value>)",
       },
       fontFamily: {
-        display: ['"Instrument Serif"', "Georgia", "serif"],
+        display: ['"Geist"', "system-ui", "sans-serif"],
         sans: ['"Geist"', "system-ui", "sans-serif"],
         mono: ['"Geist Mono"', "ui-monospace", "monospace"],
       },
       fontSize: {
-        mega: ["clamp(3.25rem, 9vw, 9.5rem)", { lineHeight: "0.92", letterSpacing: "-0.02em" }],
-        huge: ["clamp(2.5rem, 6vw, 5.5rem)", { lineHeight: "0.98", letterSpacing: "-0.015em" }],
-        big: ["clamp(2rem, 4vw, 3.5rem)", { lineHeight: "1.02", letterSpacing: "-0.01em" }],
+        mega: ["clamp(3rem, 6.2vw, 6rem)", { lineHeight: "1.02", letterSpacing: "-0.065em" }],
+        huge: ["clamp(2.5rem, 4.5vw, 4.5rem)", { lineHeight: "1.04", letterSpacing: "-0.055em" }],
+        big: ["clamp(2rem, 3.5vw, 3.5rem)", { lineHeight: "1.08", letterSpacing: "-0.05em" }],
       },
-      maxWidth: {
-        site: "1360px",
-      },
-      transitionTimingFunction: {
-        out: "cubic-bezier(0.22, 1, 0.36, 1)",
-      },
+      maxWidth: { site: "1440px" },
+      transitionTimingFunction: { out: "cubic-bezier(0.22, 1, 0.36, 1)" },
     },
   },
   plugins: [],

@@ -1,127 +1,110 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Plus } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
 import SEO from "../components/SEO";
-import Reveal from "../components/Reveal";
-import { projects, type ProjectType } from "../data/projects";
+import { getProject, projects, type ProjectType } from "../data/projects";
 
 const services: { type: ProjectType | null; title: string; body: string; includes: string[] }[] = [
   {
-    type: "store",
-    title: "E-commerce & online stores",
-    body: "Stores that make products look their best and make ordering effortless, from boutique catalogues to wholesale pricing.",
-    includes: ["Product catalogue & collections", "Cart, checkout or WhatsApp ordering", "Volume / wholesale pricing", "Admin to manage products"],
+    type: "store", title: "Online stores",
+    body: "Sell individual pieces or wholesale collections. Let buyers check out online or send their order on WhatsApp.",
+    includes: ["Product catalogues and collections", "Cart and checkout", "Volume and wholesale pricing", "Product admin dashboard"],
   },
   {
-    type: "booking",
-    title: "Clinics & booking sites",
-    body: "For doctors, clinics, salons and consultants: show your results, explain your services and fill your calendar.",
-    includes: ["Appointment forms", "Before/after galleries", "WhatsApp contact", "Arabic RTL layouts"],
+    type: "booking", title: "Clinics and booking systems",
+    body: "Help patients and clients compare services, see results and request an appointment.",
+    includes: ["Appointment forms", "Before and after galleries", "WhatsApp enquiries", "Right-to-left Arabic layouts"],
   },
   {
-    type: "marketplace",
-    title: "Marketplaces & platforms",
-    body: "Multi-user products with accounts, dashboards and data: the kind of build that runs a business, not just presents it.",
-    includes: ["Customer & seller accounts", "Dashboards and charts", "Maps & locations", "Supabase / Postgres backend"],
+    type: "marketplace", title: "Marketplaces",
+    body: "Bring independent sellers into one marketplace. Give each shop an account to manage its listings and track sales.",
+    includes: ["Customer and seller accounts", "Dashboards and sales charts", "Maps and store locations", "Supabase and PostgreSQL"],
   },
   {
-    type: "company",
-    title: "Company & service websites",
-    body: "A site that explains what you do in seconds and turns visitors into enquiries, with motion that feels premium.",
-    includes: ["Service & landing pages", "Lead and consultation forms", "Multiple languages", "SEO foundations"],
+    type: "company", title: "Company websites",
+    body: "Explain what your company does and give customers a clear way to ask for a quote or book a consultation.",
+    includes: ["Service and landing pages", "Enquiry and consultation forms", "Multilingual content", "Search engine optimisation"],
   },
   {
-    type: "automation",
-    title: "Automation & bots",
-    body: "Telegram and WhatsApp bots and workflows that do the repetitive work: collecting, cleaning, pricing and posting, with you approving what goes out.",
-    includes: ["Telegram channel automation", "Auto-formatted product posts", "Review & approval dashboard", "Runs 24/7 on a server"],
+    type: "automation", title: "WhatsApp and Telegram automation",
+    body: "Collect products from supplier channels, apply your prices and review posts before they reach customers.",
+    includes: ["Telegram channel monitoring", "Product captions and WhatsApp order links", "Private approval dashboard", "24-hour server operation"],
   },
   {
-    type: null,
-    title: "Redesigns",
-    body: "Already have a site that isn't working for you? We rebuild it faster, cleaner and easier to update.",
-    includes: ["Design audit", "Content restructure", "Speed & SEO fixes", "Smooth migration"],
+    type: null, title: "Website redesigns",
+    body: "We review your current site, reorganise its content and move it across when the new version is ready.",
+    includes: ["Design audit", "Content structure", "Speed and search fixes", "Site migration"],
   },
 ];
 
-const faqs = [
-  ["How long does a project take?", "Most company and clinic sites take 2–4 weeks. Stores and platforms usually take 4–10 weeks depending on features. You'll get a timeline before we start."],
-  ["Do you build in Arabic?", "Yes. We build fully right-to-left Arabic sites, and bilingual Arabic/English or Turkish/English sites too."],
-  ["Can I update the content myself?", "Yes. Every system we build comes with its own admin dashboard, so you can manage products, prices, orders and content without us."],
-  ["What about hosting and domains?", "We handle deployment and connect your domain. Hosting is set up in your name so you always own your site."],
-  ["How much does it cost?", "It depends on scope. Use the project planner or send us a message and we'll reply with a clear quote, with no obligation."],
+const details = [
+  ["Project timelines", "Most company and clinic sites take 2 to 4 weeks. Stores and platforms usually take 4 to 10 weeks, depending on the features. We agree on a timeline before work begins."],
+  ["Languages and layouts", "We build right-to-left Arabic sites, as well as bilingual sites in Arabic and English or Turkish and English."],
+  ["Content updates", "Every system includes an admin dashboard. You can update products, prices, orders and content yourself."],
+  ["Hosting and domains", "We deploy the site and connect your domain. We set up hosting in your name."],
+  ["Pricing", "We quote for the features you need. Send a brief through the planner or contact the studio for a quote with no obligation."],
 ];
 
 export default function ServicesPage() {
+  const example = getProject("cangday");
   return (
     <>
-      <SEO
-        title="Services — Bludora"
-        description="E-commerce stores, clinic and booking sites, marketplaces, company websites and Telegram automations, designed and built by Bludora in Arabic, English and Turkish."
-        url="https://bludora.vercel.app/services"
-      />
+      <SEO page="services" />
 
-      <section className="wrap pb-16 pt-32 sm:pt-44">
-        <Reveal>
-          <p className="eyebrow mb-6">Services</p>
-          <h1 className="max-w-5xl font-display text-mega">
-            One studio, <span className="italic text-paper/60">from first sketch to launch.</span>
-          </h1>
-        </Reveal>
-      </section>
+      <header className="wrap page-top grid items-center gap-8 pb-12 sm:pb-16 lg:grid-cols-[1fr_0.9fr] lg:gap-16">
+        <div>
+          <p className="section-kicker">Services</p>
+          <h1 className="page-title max-w-2xl">Websites, stores and booking systems</h1>
+          <p className="page-intro mt-5">We build the pages your customers use and the dashboard you use to manage products, orders and appointments.</p>
+          <Link to="/start" className="btn-accent mt-6">Plan your project <ArrowUpRight size={16} /></Link>
+        </div>
+        {example && <Link to={`/work/${example.slug}`} className="group block overflow-hidden rounded-2xl border border-line bg-panel">
+          <div className="overflow-hidden bg-[#f1e7e4] px-6 pt-6 sm:px-10 sm:pt-9">
+            <img src={example.image} srcSet={`${example.thumb} 720w, ${example.image} 1600w`}
+              sizes="(min-width: 1024px) 38vw, 85vw" width={1600} height={1000}
+              alt="Cangday fragrance storefront" className="project-window aspect-[16/10] sm:aspect-[2/1] w-full rounded-t-lg object-cover object-top" />
+          </div>
+          <div className="flex items-center justify-between gap-3 border-t border-line px-5 py-4 sm:px-7">
+            <div><p className="eyebrow">Online store</p><p className="mt-1 font-semibold tracking-tight">{example.name}</p></div>
+            <ArrowUpRight aria-hidden="true" size={18} className="text-muted group-hover:text-accent-strong" />
+          </div>
+        </Link>}
+      </header>
 
-      <section className="wrap pb-24">
-        <ul className="border-t border-line">
-          {services.map((s, i) => {
-            const example = s.type ? projects.find((p) => p.type === s.type) : null;
+      <section aria-label="Our services" className="border-y border-line bg-panel">
+        <ul className="wrap divide-y divide-line">
+          {services.map(service => {
+            const project = projects.find(p => p.type === service.type);
             return (
-              <Reveal as="li" key={s.title} className="grid gap-6 border-b border-line py-12 lg:grid-cols-12">
-                <span className="font-mono text-xs text-muted lg:col-span-1">0{i + 1}</span>
-                <div className="lg:col-span-5">
-                  <h2 className="font-display text-4xl sm:text-5xl">{s.title}</h2>
-                  <p className="mt-4 max-w-md text-paper/70">{s.body}</p>
+              <li id={service.type ?? "redesign"} data-enter key={service.title} className="grid gap-5 py-8 md:grid-cols-[1fr_1fr] md:gap-10 lg:grid-cols-[1.1fr_1fr_0.6fr] lg:gap-12 lg:py-10">
+                <div>
+                  <h2 className="text-2xl tracking-tight sm:text-3xl">{service.title}</h2>
+                  <p className="mt-3 max-w-lg leading-relaxed text-muted">{service.body}</p>
                 </div>
-                <ul className="space-y-2 text-paper/85 lg:col-span-3">
-                  {s.includes.map((x) => (
-                    <li key={x} className="flex items-center gap-3">
-                      <span className="h-1 w-1 rounded-full bg-accent" />
-                      {x}
-                    </li>
-                  ))}
+                <ul className="space-y-2 text-sm text-muted sm:text-base">
+                  {service.includes.map(item => <li key={item} className="flex items-baseline gap-3">
+                    <span aria-hidden="true" className="h-1 w-1 shrink-0 translate-y-[-2px] rounded-full bg-accent" />{item}
+                  </li>)}
                 </ul>
-                <div className="flex flex-col items-start gap-4 lg:col-span-3 lg:items-end">
-                  {example && (
-                    <Link to={`/work/${example.slug}`} className="group flex items-center gap-3">
-                      <img src={example.thumb} alt="" loading="lazy" className="h-14 w-24 rounded-md object-cover object-top" />
-                      <span className="text-sm text-muted group-hover:text-paper">See {example.name}</span>
-                    </Link>
-                  )}
-                  <Link to={s.type ? `/start?type=${s.type}` : "/start"} className="link-line flex items-center gap-2 text-sm">
-                    Start this <ArrowRight size={14} />
-                  </Link>
+                <div className="flex flex-wrap items-start gap-x-4 md:col-span-2 lg:col-span-1 lg:flex-col lg:items-end">
+                  <Link to={service.type ? `/start?type=${service.type}` : "/start"} className="text-action"
+                    aria-label={`Plan a project: ${service.title}`}>Plan a project <ArrowRight size={15} /></Link>
+                  {project && <Link to={`/work/${project.slug}`} className="text-action font-medium text-muted">See {project.name} <ArrowUpRight size={15} /></Link>}
                 </div>
-              </Reveal>
+              </li>
             );
           })}
         </ul>
       </section>
 
-      <section className="border-t border-line bg-panel/60">
-        <div className="wrap grid gap-12 py-24 sm:py-32 lg:grid-cols-12">
-          <Reveal className="lg:col-span-4">
-            <p className="eyebrow mb-5">Questions</p>
-            <h2 className="font-display text-big">Good to know</h2>
-          </Reveal>
-          <div className="divide-y divide-line border-y border-line lg:col-span-8">
-            {faqs.map(([q, a]) => (
-              <details key={q} className="group py-6">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg [&::-webkit-details-marker]:hidden">
-                  {q}
-                  <Plus size={20} className="shrink-0 text-muted transition-transform duration-300 group-open:rotate-45" />
-                </summary>
-                <p className="mt-4 max-w-2xl text-paper/70">{a}</p>
-              </details>
-            ))}
-          </div>
+      <section className="wrap grid items-start gap-7 py-14 sm:py-20 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <h2 className="section-title">Before you start</h2>
+        <div className="divide-y divide-line border-y border-line">
+          {details.map(([title, body]) => <details key={title} className="group">
+            <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-5 py-4 font-medium [&::-webkit-details-marker]:hidden">
+              {title}<Plus size={18} className="shrink-0 text-accent-strong transition-transform group-open:rotate-45" />
+            </summary>
+            <p className="max-w-prose pb-5 leading-relaxed text-muted">{body}</p>
+          </details>)}
         </div>
       </section>
     </>

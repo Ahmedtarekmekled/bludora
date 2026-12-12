@@ -1,40 +1,30 @@
+import { LockKeyhole } from "lucide-react";
+
 interface BrowserFrameProps {
   src: string;
+  thumb?: string;
   alt: string;
   url: string;
-  tint?: string;
   eager?: boolean;
   className?: string;
+  sizes?: string;
 }
 
-/** A screenshot shown inside minimal browser chrome, so work reads as a real, live site. */
-export default function BrowserFrame({ src, alt, url, tint, eager, className = "" }: BrowserFrameProps) {
+export default function BrowserFrame({ src, thumb, alt, url, eager, className = "", sizes }: BrowserFrameProps) {
   const host = url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
   return (
-    <div
-      className={`overflow-hidden rounded-xl border border-line bg-panel shadow-[0_40px_80px_-40px_rgba(0,0,0,0.8)] ${className}`}
-      style={tint ? { backgroundColor: tint } : undefined}
-    >
-      <div className="flex items-center gap-3 border-b border-line bg-raised/80 px-4 py-2.5">
-        <div className="flex gap-1.5" aria-hidden="true">
-          <span className="h-2.5 w-2.5 rounded-full bg-paper/15" />
-          <span className="h-2.5 w-2.5 rounded-full bg-paper/15" />
-          <span className="h-2.5 w-2.5 rounded-full bg-paper/15" />
-        </div>
-        <div className="mx-auto min-w-0 truncate rounded-md bg-ink/60 px-3 py-1 font-mono text-[11px] text-muted">
-          {host}
-        </div>
-        <div className="hidden w-[42px] sm:block" aria-hidden="true" />
+    <div className={`project-window overflow-hidden rounded-lg border border-ink/15 bg-panel ${className}`}>
+      <div aria-hidden="true" className="relative flex h-7 items-center justify-center border-b border-ink/10 bg-panel px-9 sm:h-9">
+        <span className="absolute left-2.5 flex gap-[3px] sm:left-3 sm:gap-1">
+          {[0, 1, 2].map(i => <span key={i} className="h-[5px] w-[5px] rounded-full bg-slate-300 sm:h-1.5 sm:w-1.5" />)}
+        </span>
+        <span className="flex min-w-0 items-center gap-1.5 text-[10px] font-medium text-muted sm:text-[11px]">
+          <LockKeyhole size={10} aria-hidden="true" /><span className="truncate">{host}</span>
+        </span>
       </div>
-      <img
-        src={src}
-        alt={alt}
-        width={1600}
-        height={1000}
-        loading={eager ? "eager" : "lazy"}
-        decoding="async"
-        className="block aspect-[16/10] w-full object-cover object-top"
-      />
+      <img src={src} srcSet={thumb ? `${thumb} 720w, ${src} 1600w` : undefined} sizes={sizes} alt={alt}
+        width={1600} height={1000} loading={eager ? "eager" : "lazy"} decoding="async"
+        className="block aspect-[16/10] w-full object-cover object-top" />
     </div>
   );
 }

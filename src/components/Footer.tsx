@@ -1,73 +1,45 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
+import BrandLink from "./BrandLink";
+import { projects } from "../data/projects";
 import { site, whatsappLink } from "../data/site";
+
+const columns = [
+  { label: "Work", items: projects.map(p => [p.name, `/work/${p.slug}`]) },
+  { label: "Services", items: [
+    ["Online stores", "/services#store"], ["Booking systems", "/services#booking"], ["Company websites", "/services#company"],
+    ["Messaging automation", "/services#automation"],
+  ] },
+  { label: "Company", items: [["About", "/about"], ["Contact", "/contact"], ["Start a project", "/start"]] },
+];
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line">
-      <div className="wrap pb-28 pt-14 sm:py-28">
-        <p className="eyebrow mb-6">Have something in mind?</p>
-        <Link to="/start" className="group inline-flex items-end gap-4">
-          <span className="font-display text-mega">
-            Let's build it<span className="italic text-accent">.</span>
-          </span>
-          <ArrowUpRight
-            className="mb-3 h-10 w-10 shrink-0 transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:translate-x-2 sm:h-16 sm:w-16"
-            strokeWidth={1}
-          />
-        </Link>
-
-        <div className="mt-12 grid grid-cols-2 gap-8 border-t border-line pt-10 text-sm sm:mt-20 sm:gap-10 lg:grid-cols-4">
-          <div className="col-span-2 sm:col-span-1">
-            <p className="eyebrow mb-4">Studio</p>
-            <p className="max-w-xs text-paper/70">
-              Bludora designs and builds websites, stores and platforms for businesses that want to look as good
-              as they are.
-            </p>
+    <footer className="bg-ink text-white">
+      <div className="wrap py-9 sm:pb-5 sm:pt-14">
+        <div className="grid gap-8 xl:grid-cols-[1fr_2.6fr] xl:gap-12">
+          <div data-enter>
+            <BrandLink />
+            <p className="mt-3 max-w-[32ch] text-sm leading-relaxed text-slate-300">Websites, stores and automation in Arabic, English and Turkish.</p>
           </div>
-          <div>
-            <p className="eyebrow mb-4">Explore</p>
-            <ul className="space-y-2">
-              {[
-                ["/work", "Work"],
-                ["/services", "Services"],
-                ["/about", "Studio"],
-                ["/start", "Start a project"],
-              ].map(([to, label]) => (
-                <li key={to}>
-                  <Link to={to} className="link-line text-paper/80 hover:text-paper">
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="order-last col-span-2 sm:col-span-1 lg:order-none">
-            <p className="eyebrow mb-4">Contact</p>
-            <ul className="space-y-2 text-paper/80">
-              <li>
-                <a href={`mailto:${site.email}`} className="link-line hover:text-paper">
-                  {site.email}
-                </a>
-              </li>
-              <li>
-                <a href={whatsappLink("Hi Bludora!")} target="_blank" rel="noreferrer" className="link-line hover:text-paper">
-                  WhatsApp {site.phone}
-                </a>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <p className="eyebrow mb-4">Follow</p>
-            <a href={site.instagram} target="_blank" rel="noreferrer" className="link-line text-paper/80 hover:text-paper">
-              Instagram
-            </a>
+          <div className="grid grid-cols-2 gap-x-5 gap-y-6 border-t border-white/15 pt-6 sm:grid-cols-4 xl:border-0 xl:pt-0">
+            {columns.map(({label, items}) => <nav key={label} aria-label={`Footer ${label}`}>
+              <h2 className="footer-heading">{label}</h2>
+              <ul>{items.map(([name, to]) => <li key={to}><Link className="footer-link" to={to}>{name}</Link></li>)}</ul>
+            </nav>)}
+            <div>
+              <h2 className="footer-heading">Contact</h2>
+              <ul>
+                <li><a className="footer-link" href={`mailto:${site.email}`}>{site.email}</a></li>
+                <li><a className="footer-link" href={whatsappLink("Hi Bludora!")} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight size={14} /></a></li>
+                <li><a className="footer-link" href={site.instagram} target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={14} /></a></li>
+              </ul>
+            </div>
           </div>
         </div>
-
-        <div className="mt-12 flex flex-col justify-between gap-2 sm:mt-16 font-mono text-[11px] uppercase tracking-[0.14em] text-muted sm:flex-row">
-          <span>© {new Date().getFullYear()} Bludora</span>
-          <span>Design & development studio</span>
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-x-4 border-t border-white/20 pt-3 sm:mt-12">
+          <p className="text-sm text-slate-300">© 2026 Bludora Software</p>
+          <a href="#site-top" className="footer-link">Back to top <ArrowUp size={15} /></a>
         </div>
       </div>
     </footer>

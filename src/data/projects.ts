@@ -27,6 +27,7 @@ export interface Project {
   thumb: string;
   tagline: string;
   summary: string;
+  seoDescription?: string;
   challenge: string;
   approach: string;
   built: string[];
@@ -42,6 +43,7 @@ export interface Project {
 const allProjects: Project[] = [
   {
     slug: "royal-perfumes",
+    seoDescription: "Explore the wholesale store Bludora built for Royal Perfumes in Istanbul. Buyers browse fragrance collections, compare volume prices and order on WhatsApp.",
     name: "Royal Perfumes",
     client: "Royal Perfumes, Istanbul",
     sector: "Luxury e-commerce",
@@ -51,13 +53,13 @@ const allProjects: Project[] = [
     url: "https://www.royalperfumes.company/",
     image: "/work/royal.webp",
     thumb: "/work/royal-sm.webp",
-    tagline: "A wholesale fragrance house, presented like a luxury boutique.",
+    tagline: "A wholesale fragrance catalogue with volume pricing and WhatsApp ordering.",
     summary:
       "Online storefront for an Istanbul fragrance manufacturer selling designer and niche perfumes to wholesale buyers worldwide.",
     challenge:
-      "Wholesale buyers need volume pricing, trial orders and fast contact, but the brand still had to feel premium enough to sit next to Creed, Dior and Amouage.",
+      "Wholesale buyers need to compare prices by quantity, place trial orders and reach the supplier quickly. Royal Perfumes also wanted its fragrances to sit alongside brands such as Creed, Dior and Amouage.",
     approach:
-      "A restrained black-and-gold interface with editorial typography, a full catalogue split by collection and gender, tiered volume discounts, and one-tap WhatsApp and Telegram ordering for buyers who prefer to talk.",
+      "We used a black-and-gold design and organised the catalogue by collection and gender. Buyers can check the discount for their order size and contact the team on WhatsApp or Telegram.",
     built: [
       "Product catalogue with collections, categories and brand carousel",
       "Tiered wholesale pricing (50 / 100 / 300 / 500+ pieces)",
@@ -68,10 +70,11 @@ const allProjects: Project[] = [
     stack: ["Next.js 14", "TypeScript", "Tailwind CSS", "Supabase", "Framer Motion"],
     languages: ["English"],
     features: ["catalog", "whatsapp", "seo"],
-    tint: "#14110b",
+    tint: "#e9e6e0",
   },
   {
     slug: "cangday",
+    seoDescription: "Explore Cangday’s Turkish and English perfume store by Bludora. Shoppers browse fragrances and gift boxes, save items and use discount codes at checkout.",
     name: "Cangday",
     client: "Cangday Modern Perfumery",
     sector: "Perfume e-commerce",
@@ -81,13 +84,13 @@ const allProjects: Project[] = [
     url: "https://cangdayperfume.com/",
     image: "/work/cangday.webp",
     thumb: "/work/cangday-sm.webp",
-    tagline: "A modern perfumery store with the warmth of a boutique counter.",
+    tagline: "A Turkish and English shop for fragrances, body care and gift boxes.",
     summary:
       "Bilingual Turkish/English online store for a perfumery selling designer and niche fragrances, body care and gift boxes.",
     challenge:
-      "Sell premium niche and designer fragrances online in Turkey, where customers want to feel the luxury but also need clear offers, fast delivery and easy returns before they buy.",
+      "Cangday wanted its online shop to feel like a boutique perfume counter. Shoppers in Türkiye also needed to understand the offers, delivery and returns before placing an order.",
     approach:
-      "A warm, editorial storefront with cinematic hero campaigns, shopping by audience and brand, and the store's offers (free shipping, gifts over ₺5,000, Buy 2 Get 1, 14-day returns) shown right where buyers decide.",
+      "Campaign photography leads into shopping by audience and brand. Alongside the products, shoppers can see free shipping, gifts on orders over ₺5,000, the Buy 2 Get 1 offer and the 14-day return policy.",
     built: [
       "Turkish and English storefront with a language switch",
       "Shop by audience, category and brand",
@@ -98,10 +101,11 @@ const allProjects: Project[] = [
     stack: [],
     languages: ["Turkish", "English"],
     features: ["catalog", "payments", "bilingual", "seo"],
-    tint: "#2a1416",
+    tint: "#f1e7e4",
   },
   {
     slug: "sempati-hali",
+    seoDescription: "Explore Sempati Halı’s English and Turkish rug store by Bludora. Buyers browse handmade rugs by size and colour and find details on insured worldwide shipping.",
     name: "Sempati Halı",
     client: "Sempati Halı, Istanbul",
     sector: "Rug e-commerce",
@@ -111,13 +115,13 @@ const allProjects: Project[] = [
     url: "https://www.sempatihali.com/",
     image: "/work/sempati.webp",
     thumb: "/work/sempati-sm.webp",
-    tagline: "Rare, hand-knotted rugs from Anatolia, sold to the world.",
+    tagline: "An Istanbul rug house selling hand-knotted Anatolian rugs worldwide.",
     summary:
       "A full e-commerce system for an Istanbul rug house selling vintage, handmade, kilim and patchwork rugs worldwide, in English and Turkish.",
     challenge:
-      "One-of-a-kind rugs are hard to buy online: every piece is unique, sizes and colours matter, and international buyers need to trust provenance and shipping before paying for something they can't touch.",
+      "Each rug is unique. Before paying for a piece they cannot see in person, buyers need to check its size, colour and origin. International buyers also need to know how it will ship.",
     approach:
-      "A calm, gallery-like storefront that lets the rugs lead, with shopping by size and colour, curated special pieces, certificates of authenticity and insured worldwide shipping up front, plus a Try at Home service and a dedicated channel for business buyers.",
+      "We arranged the rugs by size and colour, with a separate selection of special pieces. The store explains certificates of authenticity and insured worldwide shipping. Customers can also find the Try at Home service or contact the team about wholesale orders.",
     built: [
       "English and Turkish storefront with a language switch",
       "Catalogue by category, size and colour, with curated special pieces",
@@ -128,7 +132,7 @@ const allProjects: Project[] = [
     stack: ["Next.js", "Vercel"],
     languages: ["English", "Turkish"],
     features: ["catalog", "payments", "bilingual", "seo", "dashboard"],
-    tint: "#13283a",
+    tint: "#dfe9e6",
   },
   {
     slug: "shopydash",
@@ -163,6 +167,7 @@ const allProjects: Project[] = [
   },
   {
     slug: "muhtesem-telegram",
+    seoDescription: "See how Mühteşem uses a Telegram bot by Bludora to prepare clothing posts from supplier channels, apply prices and review Turkish captions before publishing.",
     name: "Mühteşem",
     client: "Mühteşem clothing",
     sector: "Fashion · Telegram automation",
@@ -171,15 +176,15 @@ const allProjects: Project[] = [
     visual: "chat",
     image: "/work/muhtesem-logo.webp",
     thumb: "/work/muhtesem-sm.webp",
-    tagline: "Supplier posts in, branded product posts out, without copy-pasting.",
+    tagline: "A Telegram bot that prepares clothing posts for the owner to review.",
     summary:
       "A Telegram automation for a clothing brand that collects new products from supplier channels, rebrands them and publishes them to the brand's own channel after a quick review.",
     challenge:
-      "The brand resells from several suppliers who post new pieces on Telegram all day. Reposting by hand meant deleting each supplier's phone numbers and links, rewriting the caption, recalculating the price, and doing it fast enough not to miss new stock.",
+      "Clothing suppliers post new stock on Telegram throughout the day. For each item the owner had to remove supplier contacts, rewrite the caption and calculate the selling price.",
     approach:
-      "A worker watches up to five supplier channels. Each post is cleaned of supplier contacts, its product code, sizes, series and price are read even when every supplier writes them differently, the brand's markup is added, and a branded Turkish caption with the brand's WhatsApp order link is generated. The owner approves, edits or rejects each one in a private dashboard before it goes live.",
+      "The bot reads product details across different caption formats, removes supplier contacts and adds the brand's markup. It prepares a Turkish caption with a WhatsApp order link. The owner can approve, edit or reject each post in a private dashboard.",
     built: [
-      "Watches 1–5 supplier channels, including photo albums",
+      "Monitors 1 to 5 supplier channels, including photo albums",
       "Strips supplier phone numbers, links and WhatsApp contacts",
       "Reads product code, sizes, series and price from free-form text",
       "Adds a configurable price markup automatically",
@@ -190,7 +195,7 @@ const allProjects: Project[] = [
     stack: ["Node.js", "Python", "Telegram API", "Next.js", "PostgreSQL", "Docker"],
     languages: ["Turkish"],
     features: ["automation", "dashboard", "whatsapp"],
-    tint: "#2b1631",
+    tint: "#e5edfa",
   },
   {
     slug: "prestige-fly",
