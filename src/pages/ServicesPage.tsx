@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
+import GlowCard from "../components/GlowCard";
 import SEO from "../components/SEO";
 import { getProject, projects, type ProjectType } from "../data/projects";
 
@@ -41,7 +42,7 @@ const details = [
   ["Languages and layouts", "We build right-to-left Arabic sites, as well as bilingual sites in Arabic and English or Turkish and English."],
   ["Content updates", "Every system includes an admin dashboard. You can update products, prices, orders and content yourself."],
   ["Hosting and domains", "We deploy the site and connect your domain. We set up hosting in your name."],
-  ["Pricing", "We quote for the features you need. Send a brief through the planner or contact the studio for a quote with no obligation."],
+  ["Pricing", "We quote for the features you need. Tell us what you need and we send you a fixed price in writing."],
 ];
 
 export default function ServicesPage() {
@@ -55,10 +56,10 @@ export default function ServicesPage() {
           <p className="section-kicker">Services</p>
           <h1 className="page-title max-w-2xl">Websites, stores and booking systems</h1>
           <p className="page-intro mt-5">We build the pages your customers use and the dashboard you use to manage products, orders and appointments.</p>
-          <Link to="/start" className="btn-accent mt-6">Plan your project <ArrowUpRight size={16} /></Link>
+          <Link to="/start" className="btn-accent mt-6">Get a price <ArrowUpRight size={16} /></Link>
         </div>
         {example && <Link to={`/work/${example.slug}`} className="group block overflow-hidden rounded-2xl border border-line bg-panel">
-          <div className="overflow-hidden bg-[#f1e7e4] px-6 pt-6 sm:px-10 sm:pt-9">
+          <div className="overflow-hidden project-stage px-6 pt-6 sm:px-10 sm:pt-9">
             <img src={example.image} srcSet={`${example.thumb} 720w, ${example.image} 1600w`}
               sizes="(min-width: 1024px) 38vw, 85vw" width={1600} height={1000}
               alt="Cangday fragrance storefront" className="project-window aspect-[16/10] sm:aspect-[2/1] w-full rounded-t-lg object-cover object-top" />
@@ -70,26 +71,26 @@ export default function ServicesPage() {
         </Link>}
       </header>
 
-      <section aria-label="Our services" className="border-y border-line bg-panel">
-        <ul className="wrap divide-y divide-line">
+      <section aria-label="Our services">
+        <ul className="wrap grid gap-5 lg:grid-cols-2">
           {services.map(service => {
             const project = projects.find(p => p.type === service.type);
             return (
-              <li id={service.type ?? "redesign"} data-enter key={service.title} className="grid gap-5 py-8 md:grid-cols-[1fr_1fr] md:gap-10 lg:grid-cols-[1.1fr_1fr_0.6fr] lg:gap-12 lg:py-10">
+              <li id={service.type ?? "redesign"} data-enter key={service.title} className="scroll-mt-24"><GlowCard><div className="flex h-full flex-col gap-7 p-6 sm:p-9">
                 <div>
                   <h2 className="text-2xl tracking-tight sm:text-3xl">{service.title}</h2>
                   <p className="mt-3 max-w-lg leading-relaxed text-muted">{service.body}</p>
                 </div>
-                <ul className="space-y-2 text-sm text-muted sm:text-base">
+                <ul className="grid gap-x-6 gap-y-2.5 text-muted sm:grid-cols-2">
                   {service.includes.map(item => <li key={item} className="flex items-baseline gap-3">
                     <span aria-hidden="true" className="h-1 w-1 shrink-0 translate-y-[-2px] rounded-full bg-accent" />{item}
                   </li>)}
                 </ul>
-                <div className="flex flex-wrap items-start gap-x-4 md:col-span-2 lg:col-span-1 lg:flex-col lg:items-end">
+                <div className="flex flex-wrap items-start gap-x-4 mt-auto border-t border-line pt-3">
                   <Link to={service.type ? `/start?type=${service.type}` : "/start"} className="text-action"
-                    aria-label={`Plan a project: ${service.title}`}>Plan a project <ArrowRight size={15} /></Link>
+                    aria-label={`Get a price: ${service.title}`}>Get a price <ArrowRight size={15} /></Link>
                   {project && <Link to={`/work/${project.slug}`} className="text-action font-medium text-muted">See {project.name} <ArrowUpRight size={15} /></Link>}
-                </div>
+                </div></div></GlowCard>
               </li>
             );
           })}

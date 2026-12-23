@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import BackToTop from "./BackToTop";
 import BrandLink from "./BrandLink";
 import { projects } from "../data/projects";
 import { site, whatsappLink } from "../data/site";
@@ -10,12 +11,12 @@ const columns = [
     ["Online stores", "/services#store"], ["Booking systems", "/services#booking"], ["Company websites", "/services#company"],
     ["Messaging automation", "/services#automation"],
   ] },
-  { label: "Company", items: [["About", "/about"], ["Contact", "/contact"], ["Start a project", "/start"]] },
+  { label: "Company", items: [["About", "/about"], ["Contact", "/contact"], ["Get a price", "/start"]] },
 ];
 
 export default function Footer() {
   return (
-    <footer className="bg-ink text-white">
+    <footer className="border-t border-line bg-[#04061a] text-white">
       <div className="wrap py-9 sm:pb-5 sm:pt-14">
         <div className="grid gap-8 xl:grid-cols-[1fr_2.6fr] xl:gap-12">
           <div data-enter>
@@ -38,8 +39,8 @@ export default function Footer() {
           </div>
         </div>
         <div className="mt-8 flex flex-wrap items-center justify-between gap-x-4 border-t border-white/20 pt-3 sm:mt-12">
-          <p className="text-sm text-slate-300">© 2026 Bludora Software</p>
-          <a href="#site-top" className="footer-link">Back to top <ArrowUp size={15} /></a>
+          <p className="text-sm text-slate-300">© 2027 Bludora Software. All rights reserved.</p>
+          <BackToTop />
         </div>
       </div>
     </footer>

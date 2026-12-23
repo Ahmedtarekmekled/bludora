@@ -1,96 +1,69 @@
-import { useRef } from "react";
-import { useInView } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, ListChecks, MessagesSquare, Send } from "lucide-react";
-import { getProject, type Project } from "../data/projects";
-import { useMediaQuery } from "../hooks/useMediaQuery";
-import SpotlightCard from "./reactbits/SpotlightCard";
+import { getProject } from "../data/projects";
+import BrowserFrame from "./BrowserFrame";
+import GlowCard from "./GlowCard";
 
 const studies = [
-  { slug: "royal-perfumes", description: "Wholesale fragrance buyers browse collections, check volume prices and order on WhatsApp or Telegram.", ground: "bg-[#e9e6e0]" },
-  { slug: "sempati-hali", description: "An Istanbul rug house sells one-of-a-kind rugs by size and colour in English and Turkish.", ground: "bg-[#dfe9e6]" },
+  { slug: "royal-perfumes", phone: "/work/royal-phone.webp", tint: "#efe3c8", text: "Wholesale buyers browse collections, check volume prices and order on WhatsApp or Telegram." },
+  { slug: "sempati-hali", phone: "/work/sempati-phone.webp", tint: "#cfe9e6", text: "An Istanbul rug house sells one-of-a-kind rugs by size and colour, in English and Turkish." },
+  { slug: "cangday", phone: "/work/cangday-phone.webp", tint: "#f3dcd3", text: "A perfume brand sells online in Turkish and English, from first look to checkout." },
+  { slug: "muhtesem-telegram", phone: "", tint: "#dbe3ff", text: "Clothing photos arrive from suppliers. The bot adds prices and an order link. The owner checks each post before it goes out." },
 ];
 
-function StoreStudy({ project, description, ground, interactive }: {
-  project: Project; description: string; ground: string; interactive: boolean;
-}) {
-  const image = (
-    <div className={`overflow-hidden rounded-xl px-5 pt-6 sm:px-8 sm:pt-9 ${ground}`}>
-      <img src={project.image} srcSet={`${project.thumb} 720w, ${project.image} 1600w`}
-        sizes="(min-width: 1440px) 570px, (min-width: 768px) 42vw, 86vw" alt={`${project.name} storefront`}
-        loading="lazy" decoding="async" width={1600} height={1000}
-        className="block aspect-[16/10] sm:aspect-[1.95/1] w-full rounded-t-md object-cover object-top shadow-lg transition-transform duration-300 ease-out motion-safe:group-hover:scale-[1.015]" />
-    </div>
-  );
-  const content = (
-    <>
-      <div className="mb-5 flex items-start justify-between gap-4">
-        <div>
-          <p className="eyebrow">{project.sector}</p>
-          <h3 className="mt-2 text-[clamp(1.5rem,2.5vw,2.3rem)] leading-tight tracking-[-0.05em]">{project.name}</h3>
-          <p className="mt-2 max-w-md text-sm leading-relaxed text-muted sm:text-base">{description}</p>
-        </div>
-        <ArrowUpRight size={20} className="mt-1 shrink-0 text-muted group-hover:text-accent-strong" />
-      </div>
-      {image}
-    </>
-  );
-  const card = "flex h-full flex-col justify-between !rounded-2xl !p-5 sm:!p-7";
+function Flow() {
+  const steps = [["Supplier photos", MessagesSquare], ["Owner checks", ListChecks], ["Goes live", Send]] as const;
   return (
-    <Link to={`/work/${project.slug}`} aria-label={`Read the ${project.name} case study`} className="group block rounded-2xl">
-      {interactive ? <SpotlightCard theme="light" spotlightColor="#346cff" intensity={0.2} flare={false}
-        className={card}>{content}</SpotlightCard> :
-        <div className={`${card} border border-line bg-panel`}>{content}</div>}
-    </Link>
+    <ol aria-label="How the bot works" className="flow">
+      {steps.map(([name, Icon], i) => (
+        <li key={name}>
+          {i < 2 && <span aria-hidden="true" className="flow-link"><span className="flow-dot" style={{ animationDelay: `${i * 1.2}s` }} /></span>}
+          <span className="flow-icon" style={{ animationDelay: `${i * 1.2}s` }}><Icon size={26} /></span>
+          <span>{name}</span>
+        </li>
+      ))}
+    </ol>
   );
 }
 
 export default function WorkIndex() {
-  const ref = useRef<HTMLDivElement>(null);
-  const visible = useInView(ref, { once: true, margin: "160px" });
-  const pointer = useMediaQuery("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
-  const automation = getProject("muhtesem-telegram");
   return (
-    <section className="wrap py-16 sm:py-24">
-      <div className="mb-7 flex flex-wrap items-end justify-between gap-x-6 gap-y-2 sm:mb-10">
-        <h2 className="section-title">Selected work</h2>
-        <Link to="/work" className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-accent-strong hover:underline">
-          View all projects <ArrowRight size={16} />
-        </Link>
+    <section className="wrap py-20 sm:py-32">
+      <div className="mb-10 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 sm:mb-14">
+        <h2 className="section-title max-w-2xl">Real shops. Open right now.</h2>
+        <Link to="/work" className="text-action">View all projects <ArrowRight size={16} /></Link>
       </div>
-      <div data-stagger className="grid gap-5 md:grid-cols-2 xl:gap-7" ref={ref}>
-        {studies.map(({ slug, description, ground }) => {
+      <div className="work-stack">
+        {studies.map(({ slug, phone, tint, text }, i) => {
           const project = getProject(slug);
-          return project && <StoreStudy key={slug} project={project} description={description} ground={ground} interactive={visible && pointer} />;
+          return project && (
+            <div key={slug} className="work-stack-item" style={{ "--i": i } as React.CSSProperties}>
+              <Link to={`/work/${slug}`} aria-label={`Read the ${project.name} case study`} className="group block rounded-[20px]">
+                <GlowCard>
+                  <div className="work-card">
+                    <div className="work-copy">
+                      <div>
+                        <p className="eyebrow">{project.sector}</p>
+                        <h3>{project.name}</h3>
+                        <p className="work-text">{text}</p>
+                      </div>
+                      <span className="text-action">See the project <ArrowUpRight size={16} /></span>
+                    </div>
+                    <div className="work-visual" style={{ background: tint }}>
+                      {project.url && phone
+                        ? <>
+                            <BrowserFrame src={project.image} thumb={project.thumb} url={project.url} alt={`${project.name} online store`} sizes="(min-width: 1024px) 700px, 88vw" className="work-browser" />
+                            <img src={phone} alt="" loading="lazy" width={600} height={1080} className="work-phone" />
+                          </>
+                        : <Flow />}
+                    </div>
+                  </div>
+                </GlowCard>
+              </Link>
+            </div>
+          );
         })}
       </div>
-      {automation && (
-        <article data-enter className="mt-5 grid items-center gap-7 rounded-2xl border border-line bg-panel p-5 sm:p-8 lg:grid-cols-[1fr_1fr] xl:gap-14">
-          <div>
-            <div className="mb-4 flex items-center gap-3">
-              <img src={automation.image} alt="" loading="lazy" width={52} height={52} className="rounded-lg border border-line" />
-              <div><p className="eyebrow">Telegram automation</p><h3 className="mt-1 text-2xl tracking-tight">{automation.name}</h3></div>
-            </div>
-            <p className="max-w-lg leading-relaxed text-muted">Mühteşem receives clothing photos from suppliers. Its bot adds prices and a WhatsApp order link, then sends each post to the owner for review.</p>
-            <Link to={`/work/${automation.slug}`} className="link-line mt-2 inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-accent-strong">
-              See how the bot works <ArrowRight size={16} />
-            </Link>
-          </div>
-          <ol aria-label="Publishing workflow" className="flow-steps grid grid-cols-3 rounded-xl border border-line bg-paper p-3 sm:p-5">
-            {[
-              { name: "Supplier channels", Icon: MessagesSquare },
-              { name: "Owner review", Icon: ListChecks },
-              { name: "Brand channel", Icon: Send },
-            ].map(({ name, Icon }, index) => (
-              <li key={name} className="relative flex flex-col items-center gap-3 py-2 text-center">
-                {index < 2 && <span aria-hidden="true" className="flow-link absolute left-1/2 top-[29px] w-full"><span className="flow-dot" style={{ animationDelay: `${index * 1.2}s` }} /></span>}
-                <span className="flow-icon relative grid h-11 w-11 place-items-center rounded-xl border border-line bg-panel text-accent-strong" style={{ animationDelay: `${index * 1.2}s` }}><Icon size={19} /></span>
-                <span className="max-w-20 text-sm font-medium text-muted sm:text-sm">{name}</span>
-              </li>
-            ))}
-          </ol>
-        </article>
-      )}
     </section>
   );
 }

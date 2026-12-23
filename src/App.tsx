@@ -1,11 +1,13 @@
 import { useRef } from "react";
-import { Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
 import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
 import BookingBlock from "./components/BookingBlock";
 import MobileCTA from "./components/MobileCTA";
 import ScrollToTop from "./components/ScrollToTop";
+import PageLight from "./components/PageLight";
+import PageTransition, { usePageTransition } from "./components/PageTransition";
 import ScrollProgress from "./components/ScrollProgress";
 import HomePage from "./pages/HomePage";
 import WorkPage from "./pages/SelectedWorkPage";
@@ -19,7 +21,8 @@ import { pages } from "./data/routes";
 import { useSectionEntrances } from "./hooks/useSectionEntrances";
 
 export default function App() {
-  const { pathname } = useLocation();
+  const { shown, phase } = usePageTransition();
+  const { pathname } = shown;
   const scrollArea = useRef<HTMLDivElement>(null);
   useSectionEntrances(scrollArea, pathname);
   return (
@@ -30,9 +33,10 @@ export default function App() {
         <ScrollProgress />
         <div ref={scrollArea} className="site-scroll">
           <div id="site-top" tabIndex={-1} />
-          <ScrollToTop scrollArea={scrollArea} />
+          <ScrollToTop scrollArea={scrollArea} location={shown} />
+          {pathname !== "/" && <PageLight />}
           <main id="main" tabIndex={-1}>
-            <Routes key={pathname}>
+            <Routes key={pathname} location={shown}>
               <Route path={pages.home.path} element={<HomePage />} />
               <Route path={pages.work.path} element={<WorkPage />} />
               <Route path="/work/:slug" element={<ProjectPage />} />
@@ -44,10 +48,11 @@ export default function App() {
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </main>
-          <BookingBlock />
+          {!["/start", "/contact"].includes(pathname.replace(/\/$/, "")) && <BookingBlock />}
           <Footer />
         </div>
         <MobileCTA />
+        <PageTransition phase={phase} />
       </div>
     </MotionConfig>
   );

@@ -36,8 +36,7 @@ export default function ProjectPage() {
         </header>
 
         <div className="wrap">
-          <div className="overflow-hidden rounded-2xl border border-ink/10 px-4 py-6 sm:px-10 sm:py-10 lg:px-20 lg:py-14"
-            style={{ backgroundColor: project.tint }}>
+          <div className="project-stage overflow-hidden rounded-2xl border border-line px-4 py-6 sm:px-10 sm:py-10 lg:px-20 lg:py-14">
             <div data-enter className="relative mx-auto max-w-[1040px]">
               <span aria-hidden="true" className="registration-mark absolute -left-3 -top-3 sm:-left-5 sm:-top-5" />
               <ProjectVisual project={project} eager />

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import BrandLink from "./BrandLink";
-import { site } from "../data/site";
+import { site, whatsappLink } from "../data/site";
 
 const links = [
   { to: "/work", label: "Work" },
@@ -15,7 +15,21 @@ export default function Navigation() {
   const { pathname } = useLocation();
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
-  const close = () => dialog.current?.close();
+  const [closing, setClosing] = useState(false);
+  const timer = useRef(0);
+  // The panel folds back into the button first, then the dialog really closes.
+  const close = () => {
+    if (!dialog.current?.open || timer.current) return;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setClosing(true);
+    timer.current = window.setTimeout(() => dialog.current?.close(), calm ? 0 : 430);
+  };
+  const closed = () => {
+    window.clearTimeout(timer.current);
+    timer.current = 0;
+    setClosing(false);
+    setOpen(false);
+  };
 
   useEffect(() => { close(); }, [pathname]);
   useEffect(() => {
@@ -32,7 +46,7 @@ export default function Navigation() {
   }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-panel">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-paper/95 backdrop-blur-xl">
       <nav className="wrap flex h-16 items-center justify-between gap-5 md:h-[76px]" aria-label="Main">
         <BrandLink />
         <ul className="hidden items-center gap-7 md:flex lg:gap-10">
@@ -42,34 +56,38 @@ export default function Navigation() {
             </li>
           ))}
         </ul>
-        <Link to="/start" className="btn-primary hidden md:inline-flex">
-          Start a project <ArrowUpRight size={16} aria-hidden="true" />
+        <Link to="/start" className="btn-accent hidden md:inline-flex">
+          Get a price <ArrowUpRight size={16} aria-hidden="true" />
         </Link>
-        <button type="button" aria-haspopup="dialog" aria-expanded={open} aria-controls="mobile-navigation"
-          onClick={() => { dialog.current?.showModal(); setOpen(true); }}
-          className="btn-ghost gap-2 !px-3.5 md:hidden">
-          Menu <Menu size={18} aria-hidden="true" />
+        <button type="button" aria-label="Open menu" aria-haspopup="dialog" aria-expanded={open} aria-controls="mobile-navigation"
+          onClick={() => { dialog.current?.showModal(); setOpen(true); }} className="menu-button md:hidden">
+          <span /><span />
         </button>
       </nav>
 
-      <dialog ref={dialog} id="mobile-navigation" aria-label="Site menu" onClose={() => setOpen(false)}
-        className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-paper p-0 text-ink backdrop:bg-paper">
-        <div className="wrap flex h-16 items-center justify-between border-b border-line bg-panel">
+      <dialog ref={dialog} id="mobile-navigation" aria-label="Site menu" data-closing={closing}
+        onCancel={event => { event.preventDefault(); close(); }} onClose={closed} className="menu-panel light">
+        <div className="wrap flex h-16 items-center justify-between">
           <BrandLink onClick={close} />
-          <button type="button" autoFocus onClick={close} className="btn-ghost !px-3.5">
-            Close <X size={18} aria-hidden="true" />
+          <button type="button" autoFocus aria-label="Close menu" onClick={close} className="menu-button menu-button-x">
+            <span /><span />
           </button>
         </div>
-        <nav aria-label="Mobile" className="wrap menu-sheet py-7">
-          {[{ to: "/", label: "Home" }, ...links].map(({ to, label }) => (
-            <NavLink key={to} to={to} end={to === "/"} onClick={close}
-              className="flex items-center justify-between border-b border-line py-4 text-3xl font-medium tracking-tight aria-[current=page]:text-accent-strong">
-              {label}<ArrowUpRight size={18} aria-hidden="true" />
+        <nav aria-label="Mobile" className="wrap menu-links">
+          {[{ to: "/", label: "Home" }, ...links].map(({ to, label }, i) => (
+            <NavLink key={to} to={to} end={to === "/"} onClick={close} className="menu-link" style={{ "--i": i } as React.CSSProperties}>
+              <span>{label}</span>
             </NavLink>
           ))}
-          <Link to="/start" onClick={close} className="btn-accent mt-8 w-full">Start a project <ArrowUpRight size={16} /></Link>
-          <a href={`mailto:${site.email}`} className="link-line mt-4 inline-flex min-h-[44px] items-center text-muted">{site.email}</a>
         </nav>
+        <div className="wrap menu-foot">
+          <Link to="/start" onClick={close} className="btn-accent btn-lg w-full">Get a price <ArrowUpRight size={18} /></Link>
+          <p>
+            <a href={whatsappLink("Hi Bludora!")} target="_blank" rel="noreferrer">WhatsApp</a>
+            <a href={site.instagram} target="_blank" rel="noreferrer">Instagram</a>
+            <a href={`mailto:${site.email}`}>Email</a>
+          </p>
+        </div>
       </dialog>
     </header>
   );
