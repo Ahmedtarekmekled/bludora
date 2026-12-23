@@ -3,9 +3,8 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import SEO from "../components/SEO";
 import ProjectVisual from "../components/ProjectVisual";
-import SpotlightCard from "../components/reactbits/SpotlightCard";
+import GlowCard from "../components/GlowCard";
 import { projects, projectTypes, type ProjectType } from "../data/projects";
-import { useMediaQuery } from "../hooks/useMediaQuery";
 
 const filterLabels: Partial<Record<ProjectType, string>> = { store: "Stores", automation: "Automation" };
 const filters: { id: ProjectType | "all"; label: string }[] = [
@@ -16,7 +15,6 @@ const filters: { id: ProjectType | "all"; label: string }[] = [
 
 export default function SelectedWorkPage() {
   const [filter, setFilter] = useState<ProjectType | "all">("all");
-  const pointer = useMediaQuery("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
   const shown = filter === "all" ? projects : projects.filter(project => project.type === filter);
 
   return (
@@ -32,7 +30,7 @@ export default function SelectedWorkPage() {
           <div role="group" aria-label="Filter by project type" className="flex flex-wrap gap-1.5">
             {filters.map(({ id, label }) => (
               <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)}
-                className={`btn px-3 sm:px-4 ${filter === id ? "bg-ink text-white" : "text-muted hover:bg-raised hover:text-ink"}`}>
+                className={`btn px-3 sm:px-4 ${filter === id ? "bg-accent text-white" : "text-muted hover:bg-raised hover:text-ink"}`}>
                 {label}
               </button>
             ))}
@@ -42,11 +40,9 @@ export default function SelectedWorkPage() {
 
         <ul className="grid items-stretch gap-5 md:grid-cols-2 xl:gap-7">
           {shown.map((project, index) => {
-            const card = "flex h-full flex-col !rounded-2xl !p-0";
             const content = (
               <>
-                <div className="grid flex-1 place-items-center overflow-hidden px-5 py-6 sm:px-8 sm:py-9"
-                  style={{ backgroundColor: project.tint }}>
+                <div className="project-stage grid flex-1 place-items-center overflow-hidden px-5 py-6 sm:px-8 sm:py-9">
                   <div className="w-full motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:-translate-y-0.5">
                     <ProjectVisual project={project} compact eager={index === 0} />
                   </div>
@@ -64,9 +60,7 @@ export default function SelectedWorkPage() {
             return (
               <li data-enter key={project.slug} className="min-w-0">
                 <Link to={`/work/${project.slug}`} aria-label={`Read the ${project.name} case study`} className="group block h-full rounded-2xl">
-                  {pointer && index < 2 ? (
-                    <SpotlightCard theme="light" spotlightColor="#346cff" intensity={0.2} flare={false} className={card}>{content}</SpotlightCard>
-                  ) : <div className={`${card} overflow-hidden border border-line bg-panel`}>{content}</div>}
+                  <GlowCard><div className="flex h-full flex-col overflow-hidden rounded-[20px]">{content}</div></GlowCard>
                 </Link>
               </li>
             );
@@ -76,9 +70,9 @@ export default function SelectedWorkPage() {
 
       <section className="border-t border-line bg-panel">
         <div className="wrap flex flex-wrap items-center justify-between gap-6 py-10 sm:py-14">
-          <div><h2 className="section-title">Plan your project</h2>
-            <p className="mt-3 text-muted">Choose the features you need and send the studio a brief.</p></div>
-          <Link to="/start" className="btn-accent">Open the planner <ArrowRight size={16} /></Link>
+          <div><h2 className="section-title">Want one like these?</h2>
+            <p className="mt-3 text-muted">Tell us what you run and what you need. It takes two taps.</p></div>
+          <Link to="/start" className="btn-accent">Get a price <ArrowRight size={16} /></Link>
         </div>
       </section>
     </>

@@ -13,10 +13,10 @@ interface BrowserFrameProps {
 export default function BrowserFrame({ src, thumb, alt, url, eager, className = "", sizes }: BrowserFrameProps) {
   const host = url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
   return (
-    <div className={`project-window overflow-hidden rounded-lg border border-ink/15 bg-panel ${className}`}>
-      <div aria-hidden="true" className="relative flex h-7 items-center justify-center border-b border-ink/10 bg-panel px-9 sm:h-9">
+    <div className={`project-window overflow-hidden rounded-lg border border-white/10 bg-[#10163c] ${className}`}>
+      <div aria-hidden="true" className="relative flex h-7 items-center justify-center border-b border-white/10 bg-[#10163c] px-9 sm:h-9">
         <span className="absolute left-2.5 flex gap-[3px] sm:left-3 sm:gap-1">
-          {[0, 1, 2].map(i => <span key={i} className="h-[5px] w-[5px] rounded-full bg-slate-300 sm:h-1.5 sm:w-1.5" />)}
+          {[0, 1, 2].map(i => <span key={i} className="h-[5px] w-[5px] rounded-full bg-white/25 sm:h-1.5 sm:w-1.5" />)}
         </span>
         <span className="flex min-w-0 items-center gap-1.5 text-[10px] font-medium text-muted sm:text-[11px]">
           <LockKeyhole size={10} aria-hidden="true" /><span className="truncate">{host}</span>

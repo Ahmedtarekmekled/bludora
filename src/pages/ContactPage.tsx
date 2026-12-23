@@ -10,7 +10,7 @@ export default function ContactPage() {
 
   const onSubmit = (event: React.FormEvent) => {
     event.preventDefault();
-    window.location.href = mailLink(`Project enquiry from ${name}`, `${message}\n\n${name}`);
+    window.open(whatsappLink(`${message}\n\n${name}`), "_blank", "noopener");
   };
 
   return (
@@ -29,7 +29,7 @@ export default function ContactPage() {
             <a href={`mailto:${site.email}`} className="btn-ghost"><Mail size={16} /> {site.email}</a>
           </div>
           <div className="mt-7 flex flex-wrap gap-x-6 border-t border-line pt-3">
-            <Link to="/start" className="text-action">Open the project planner <ArrowRight size={15} /></Link>
+            <Link to="/start" className="text-action">Get a price in two taps <ArrowRight size={15} /></Link>
             <a href={site.instagram} target="_blank" rel="noreferrer" className="text-action font-medium text-muted">
               <Instagram size={15} /> @bludorasoftware <ArrowUpRight size={14} />
             </a>
@@ -38,14 +38,17 @@ export default function ContactPage() {
 
         <form onSubmit={onSubmit} data-enter className="rounded-2xl border border-line bg-panel p-5 sm:p-8">
           <h2 className="text-2xl tracking-tight">Send a project note</h2>
-          <p className="mt-2 text-sm leading-relaxed text-muted">Your message will open in your email app, ready to send.</p>
+          <p className="mt-2 text-sm leading-relaxed text-muted">Your message opens in WhatsApp, ready to send.</p>
           <label className="mt-6 block text-sm font-medium">Name
             <input required autoComplete="name" value={name} onChange={event => setName(event.target.value)} className="form-control" />
           </label>
           <label className="mt-4 block text-sm font-medium">Message
             <textarea required rows={4} value={message} onChange={event => setMessage(event.target.value)} className="form-control" />
           </label>
-          <button type="submit" className="btn-primary mt-5"><Mail size={16} /> Open email draft</button>
+          <div className="mt-5 flex flex-wrap gap-2.5">
+            <button type="submit" className="btn-accent"><MessageCircle size={16} /> Send on WhatsApp</button>
+            <a href={mailLink(`Project enquiry from ${name}`, `${message}\n\n${name}`)} className="btn-ghost"><Mail size={16} /> Use email</a>
+          </div>
         </form>
       </section>
     </>

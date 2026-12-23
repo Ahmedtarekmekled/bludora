@@ -29,7 +29,7 @@ export default function AboutPage() {
       <section aria-label="Storefronts by Bludora" className="wrap pb-12 sm:pb-16">
         <div className="studio-strip">
           {stores.map((p, i) => <Link key={p.slug} to={`/work/${p.slug}`} data-enter data-delay={i * 55}
-            className="studio-study group" style={{ backgroundColor: p.tint }}>
+            className="studio-study project-stage group">
             <div className="flex items-center justify-between gap-2">
               <span className="font-semibold tracking-tight">{p.name}</span><ArrowUpRight size={16} />
             </div>
@@ -38,7 +38,7 @@ export default function AboutPage() {
           </Link>)}
         </div>
       </section>
-      <div className="border-y border-line bg-panel"><ProcessSteps title="How we work" /></div>
+      <ProcessSteps title="How we work" />
       <section className="wrap grid items-start gap-7 py-14 sm:py-20 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div><h2 className="section-title">What you take away</h2>
           <p className="mt-4 max-w-sm leading-relaxed text-muted">At handover, we connect your domain and give you access to the tools that run your site.</p></div>

@@ -22,8 +22,8 @@ export const pages = {
     description: "Contact Bludora Software by WhatsApp or email to discuss a website, store or booking system. Send a project note or arrange a 15-minute call with the studio.",
   },
   start: {
-    path: "/start", title: "Plan your project",
-    description: "Plan a project with Bludora in four steps. Choose your site or automation, pick features, set a timeline and share your brief by WhatsApp or email.",
+    path: "/start", title: "Get a price",
+    description: "Tell Bludora what you run and what you need in two taps, then send it on WhatsApp or email. We ask three short questions and send you a fixed price.",
   },
   notFound: {
     path: "/404.html", title: "Page not found",

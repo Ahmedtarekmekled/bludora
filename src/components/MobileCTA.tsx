@@ -18,20 +18,24 @@ export default function MobileCTA() {
     const introObserver = new IntersectionObserver(([entry]) => {
       pastIntro = !entry.isIntersecting && entry.boundingClientRect.top < 0;
       setVisible(pastIntro && !reachedBooking);
-    }, { root: top.parentElement, rootMargin: "420px 0px 0px" });
+    }, { rootMargin: "420px 0px 0px" });
     const endObserver = new IntersectionObserver(([entry]) => {
-      reachedBooking = entry.isIntersecting || entry.boundingClientRect.bottom <= 0;
+      reachedBooking = entry.isIntersecting || entry.boundingClientRect.top <= 0;
       setVisible(pastIntro && !reachedBooking);
-    }, { root: top.parentElement });
+    });
+    // A fast jump can skip over the booking block, so the footer counts as "reached" too.
+    const footer = document.querySelector("footer");
+    const footObserver = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { reachedBooking = true; setVisible(false); } });
+    if (footer) footObserver.observe(footer);
     introObserver.observe(top);
     endObserver.observe(booking);
-    return () => { introObserver.disconnect(); endObserver.disconnect(); };
+    return () => { introObserver.disconnect(); endObserver.disconnect(); footObserver.disconnect(); };
   }, [enabled, pathname]);
 
-  if (!enabled || !visible) return null;
+  if (!enabled) return null;
   return (
-    <aside aria-label="Project enquiries" className="mobile-actions">
-      <Link to="/start" className="btn-accent flex-1">Plan your project <ArrowUpRight size={16} /></Link>
+    <aside aria-label="Project enquiries" className="mobile-actions" data-visible={visible}>
+      <Link to="/start" className="btn-accent flex-1">Get a price <ArrowUpRight size={16} /></Link>
       <a href={whatsappLink("Hi Bludora, I'd like to talk about a project.")} target="_blank" rel="noreferrer" className="btn-ghost">
         <MessageCircle size={17} /> WhatsApp
       </a>
